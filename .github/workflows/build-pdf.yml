@@ -1,0 +1,104 @@
+name: Build and Release PDF
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install rsvg-convert
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
+
+      - name: Set up Pandoc 3
+        uses: r-lib/actions/setup-pandoc@v2
+        with:
+          pandoc-version: "3.6.4"
+
+      - name: Validate Markdown & generate figures and LaTeX
+        run: |
+          python3 scripts/build.py --check
+          python3 scripts/build.py --figures
+          python3 scripts/build.py --tex --skip-figures
+
+      - name: Compile PDF with XeLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: build/notes.tex
+          latexmk_use_xelatex: true
+          args: -xelatex -interaction=nonstopmode -halt-on-error -outdir=build
+
+      - name: Verify XeLaTeX log & stage output filenames
+        id: stage
+        run: |
+          python3 - <<'EOF'
+          import os, shutil, sys
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          import build
+
+          meta = build.parse_book_yml(Path("book.yml"))
+          build.verify_xelatex_log(Path("build/notes.log"))
+
+          src = Path("build/notes.pdf")
+          pretty = Path("build") / f"{meta['output_name']}.pdf"
+          slug = Path("build") / meta["release_asset_slug"]
+          shutil.copy2(src, pretty)
+          shutil.copy2(src, slug)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"pretty_pdf={pretty}\n")
+              fh.write(f"slug_pdf={slug}\n")
+              fh.write(f"revision_date={meta.get('revision_date', '')}\n")
+          EOF
+
+      - name: Upload PDF & TeX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: prob-notes-pdf
+          path: |
+            ${{ steps.stage.outputs.pretty_pdf }}
+            ${{ steps.stage.outputs.slug_pdf }}
+            build/notes.tex
+
+      - name: Publish tagged Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          make_latest: true
+          files: |
+            ${{ steps.stage.outputs.pretty_pdf }}
+            ${{ steps.stage.outputs.slug_pdf }}
+
+      - name: Update rolling latest Release (main branch)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: 最新编译版（${{ steps.stage.outputs.revision_date }}修订）
+          body: |
+            由 GitHub Actions 从 `main` 分支自动编译发布（commit `${{ github.sha }}`）。
+
+            - 固定下载链接：[`2026-eng-prob-stat-kako.pdf`](https://github.com/EDGW/2026-eng-prob-stat/releases/latest/download/2026-eng-prob-stat-kako.pdf)
+          make_latest: true
+          files: |
+            ${{ steps.stage.outputs.pretty_pdf }}
+            ${{ steps.stage.outputs.slug_pdf }}

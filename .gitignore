@@ -1,0 +1,21 @@
+# Build outputs
+/build/
+/figures/pdf/
+
+# TeX temporary files (in case compiled manually anywhere)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex*
+*.toc
+missfont.log
+
+# Python / OS / IDE
+__pycache__/
+.venv/
+.DS_Store
+.VSCodeCounter/

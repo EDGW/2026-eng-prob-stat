@@ -1,0 +1,159 @@
+% Auto-generated from Markdown sources by scripts/build.py — DO NOT EDIT DIRECTLY.
+% Compile from repository root: latexmk -xelatex -outdir=build build/notes.tex
+\documentclass[UTF8,fontset=fandol,a4paper,11pt]{ctexart}
+\usepackage[hmargin=15mm,vmargin=16.5mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,longtable}
+\usepackage{etoolbox}
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\usepackage{zref-totpages}
+\usepackage{tikz}
+\usepackage[nodisplayskipstretch]{setspace}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[colorlinks,linkcolor=Heading,urlcolor=Heading,bookmarksnumbered]{hyperref}
+
+\definecolor{Heading}{HTML}{204A73}
+\definecolor{FormulaBlue}{HTML}{E3EFFB}
+\definecolor{ImportantBorder}{HTML}{A33040}
+\definecolor{ImportantBg}{HTML}{FFF6F6}
+\definecolor{ImportantFormula}{HTML}{F6DDE1}
+\definecolor{ExampleBorder}{HTML}{565D66}
+\definecolor{ExampleBg}{HTML}{F7F7F8}
+\definecolor{ExampleFormula}{HTML}{E5E7EA}
+\definecolor{ProofGray}{gray}{0.36}
+\definecolor{WatermarkBlue}{HTML}{9BB8EE}
+
+% Fallback CJK font for rare characters absent from Fandol (e.g. 槑 in credits)
+\xeCJKsetup{AutoFallBack=true}
+\setCJKfallbackfamilyfont{\CJKrmdefault}{HaranoAjiMincho-Regular.otf}
+\setCJKfallbackfamilyfont{\CJKsfdefault}{HaranoAjiMincho-Regular.otf}
+
+$if(watermark)$
+\newfontface\watermarkfont{texgyretermes-bolditalic.otf}
+\newsavebox{\watermarkstamp}
+\AtBeginDocument{%
+  \sbox{\watermarkstamp}{%
+    \begin{minipage}[c]{7.8cm}
+      \centering
+      \includegraphics[width=7.4cm]{$watermark_image$}\\[-4pt]
+      {\watermarkfont\fontsize{16.5pt}{19.5pt}\selectfont
+        \textcolor{WatermarkBlue}{$watermark_text$}}
+    \end{minipage}%
+  }%
+}
+\AddToShipoutPictureBG{%
+  \AtPageCenter{%
+    \begin{tikzpicture}[overlay]
+      \foreach \position in {
+        (-5.4,10.3), (4.4,10.3),
+        (-0.5,5.0), (-9.8,5.0), (8.8,5.0),
+        (-5.4,0.0), (4.4,0.0),
+        (-0.5,-5.0), (-9.8,-5.0), (8.8,-5.0),
+        (-5.4,-10.3), (4.4,-10.3)
+      } {
+        \node[rotate=26, opacity=0.13, inner sep=0pt] at \position {\usebox{\watermarkstamp}};
+      }
+    \end{tikzpicture}%
+  }%
+}
+$endif$
+
+\AddToShipoutPictureFG{%
+  \AtPageLowerLeft{%
+    \raisebox{7mm}[0pt][0pt]{%
+      \rlap{\makebox[\paperwidth]{%
+        \footnotesize\color{ProofGray}%
+        $footer_notice$}}%
+      \ifnum\value{page}>1\relax
+        \makebox[\dimexpr\paperwidth-15mm\relax][r]{\footnotesize\thepage/\ztotpages}%
+      \fi
+    }%
+  }%
+}
+
+\makeatletter
+\newcommand*{\ps@numberlessheadings}{%
+  \ps@headings
+  \def\@oddhead{{\slshape\rightmark}\hfil}%
+}
+\makeatother
+\pagestyle{numberlessheadings}
+
+\setstretch{1.2}
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{0.08em}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+\ctexset{
+  section={format=\Large\bfseries\color{Heading},beforeskip=1.4ex,afterskip=0.7ex,afterindent=true},
+  subsection={format=\large\bfseries\color{Heading},beforeskip=1.2ex,afterskip=0.55ex,afterindent=true},
+  subsubsection={format=\normalsize\bfseries\color{Heading},beforeskip=1ex,afterskip=0.45ex,afterindent=true},
+  paragraph={format=\normalsize\bfseries,beforeskip=0.8ex,afterskip=0.35ex,runin=false,afterindent=true}
+}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}%
+}
+\raggedbottom
+
+\AtBeginEnvironment{longtable}{%
+  \renewcommand{\arraystretch}{1.15}%
+  \setlength{\LTpre}{3pt}%
+  \setlength{\LTpost}{3pt}%
+}
+
+\newcommand{\formulaBackground}{FormulaBlue}
+\makeatletter
+\newcommand{\shadeFormula}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{2pt}%
+  \colorbox{\formulaBackground}{$$\m@th#1#2$$}%
+  \endgroup
+}
+\renewcommand{\boxed}[1]{\mathord{\mathpalette\shadeFormula{#1}}}
+\makeatother
+
+\tcbset{note/.style={
+  enhanced jigsaw, breakable, sharp corners, boxrule=0.65pt,
+  left=2.5mm, right=2.5mm, top=1mm, bottom=1mm, boxsep=0.5mm,
+  toptitle=0.5mm, bottomtitle=0.5mm,
+  before skip=5pt, after skip=5pt, fonttitle=\bfseries
+}}
+\newtcolorbox{importantnote}[1]{note,title={#1},
+  colframe=ImportantBorder,colbacktitle=ImportantBorder,colback=ImportantBg,
+  before upper={\renewcommand{\formulaBackground}{ImportantFormula}\setlength{\parindent}{2\ccwd}}}
+\newtcolorbox{examplenote}[1]{note,title={#1},
+  colframe=ExampleBorder,colbacktitle=ExampleBorder,colback=ExampleBg,
+  before upper={\renewcommand{\formulaBackground}{ExampleFormula}\setlength{\parindent}{2\ccwd}}}
+\newenvironment{attachedproof}{\par\color{ProofGray}}{\par}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\hypersetup{pdftitle={$title$},pdfauthor={$author$},pdfsubject={$subject$}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{0.28\textheight}
+\begingroup
+\centering
+{\Huge\bfseries\color{Heading} $title$\par}
+\vspace{1.5em}
+{\Large $author$\par}
+\vspace{0.5em}
+{\large $created_date$\par}
+$if(revision_date)$
+$revision_date$修订\par
+$endif$
+\endgroup
+\clearpage
+
+\thispagestyle{empty}
+\tableofcontents
+\medskip
+
+$body$
+
+\end{document}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="220" viewBox="0 0 330 220" role="img" aria-labelledby="title">
+  <title id="title">直线 x + y = z 下方的半平面 x + y ≤ z</title>
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0V8" stroke="#668db7" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path d="M24 20H32L207 195H24Z" fill="url(#hatch)" opacity=".5"/>
+  <g fill="none" stroke="#667085" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 146H296m-7-4 7 4-7 4M84 195V20m-4 7 4-7 4 7"/>
+    <path d="M32 20L207 195" stroke="#4f81bd" stroke-width="2"/>
+  </g>
+  <g fill="#4f81bd" font-family="system-ui, sans-serif" font-size="15">
+    <text x="304" y="150">x</text>
+    <text x="94" y="26">y</text>
+    <text x="154" y="101">x + y = z</text>
+    <text x="94" y="183">x + y ≤ z</text>
+  </g>
+</svg>

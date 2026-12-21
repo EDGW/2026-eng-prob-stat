@@ -1,0 +1,21 @@
+title: 概率论与数理统计复习笔记
+subject: 概率论与数理统计
+author: kako_
+email: edgwunderline@outlook.com
+created_date: 2026年12月18日
+revision_date: 2026年12月20日
+footer_notice: 本笔记由kako_(edgwunderline@outlook.com)考前整理而成，禁止商业使用.部分例题为后来添加.
+output_name: 2026 概率论与数理统计复习笔记 by kako_
+release_asset_slug: 2026-eng-prob-stat-kako.pdf
+watermark: true
+watermark_image: latex/assets/kako_watermark_blue.png
+watermark_text: All rights reserved.
+preface: notes/README.md
+chapters:
+  - notes/1-numerical-characteristics.md
+  - notes/2-univariate-distributions.md
+  - notes/3-multivariate-distributions.md
+  - notes/4-limit-theorems.md
+  - notes/5-mathematical-statistics.md
+  - notes/6-parameter-estimation.md
+  - notes/7-appendix.md
