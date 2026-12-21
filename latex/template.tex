@@ -7,6 +7,7 @@
 \usepackage{etoolbox}
 \usepackage{graphicx}
 \usepackage{eso-pic}
+\usepackage{fontawesome5}
 \usepackage{zref-totpages}
 \usepackage{tikz}
 \usepackage[nodisplayskipstretch]{setspace}
@@ -65,7 +66,8 @@ $endif$
     \raisebox{7mm}[0pt][0pt]{%
       \rlap{\makebox[\paperwidth]{%
         \footnotesize\color{ProofGray}%
-        $footer_notice$}}%
+        $footer_notice$%
+        $if(repo_url)$\enskip{\hypersetup{urlcolor=ProofGray}\urlstyle{same}\href{$repo_url$}{\raisebox{-0.06em}{\faGithub}\hspace{0.25em}\nolinkurl{$repo_url$}}}$endif$}}%
       \ifnum\value{page}>1\relax
         \makebox[\dimexpr\paperwidth-15mm\relax][r]{\footnotesize\thepage/\ztotpages}%
       \fi

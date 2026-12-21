@@ -250,6 +250,8 @@ def build_tex(meta: dict, watermark: bool) -> Path:
     ]
     if meta.get("revision_date"):
         cmd.extend(["-V", f"revision_date={meta['revision_date']}"])
+    if meta.get("repo_url"):
+        cmd.extend(["-V", f"repo_url={meta['repo_url']}"])
     if watermark:
         cmd.extend([
             "-V", "watermark=true",
