@@ -93,11 +93,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: 最新编译版（${{ steps.stage.outputs.revision_date }}修订）
-          body: |
-            由 GitHub Actions 从 `main` 分支自动编译发布（commit `${{ github.sha }}`）。
-
-            - 固定下载链接：[`2026-eng-prob-stat-kako.pdf`](https://github.com/EDGW/2026-eng-prob-stat/releases/latest/download/2026-eng-prob-stat-kako.pdf)
+          name: latest
+          body: ""
           make_latest: true
           files: |
             ${{ steps.stage.outputs.pretty_pdf }}
